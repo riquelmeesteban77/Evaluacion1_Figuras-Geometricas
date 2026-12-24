@@ -1,0 +1,66 @@
+<ion-card>
+  <ion-card-header>
+    <ion-card-title>Triángulo escaleno</ion-card-title>
+    <ion-card-subtitle>Perímetro: P = a + b + c</ion-card-subtitle>
+  </ion-card-header>
+
+  <ion-card-content>
+    <ion-img
+      src="assets/img/triangulo.png"
+      alt="Diagrama de un triángulo escaleno"
+    ></ion-img>
+
+    <p class="ion-margin-top">
+      Triángulo cuyos tres lados tienen longitudes diferentes. Su perímetro se
+      obtiene sumando las tres medidas.
+    </p>
+
+    <ion-item>
+      <ion-input
+        type="number"
+        label="Lado A (cm)"
+        label-placement="stacked"
+        placeholder="Ej. 4"
+        min="0"
+        step="any"
+        [(ngModel)]="ladoA"
+      ></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input
+        type="number"
+        label="Lado B (cm)"
+        label-placement="stacked"
+        placeholder="Ej. 5"
+        min="0"
+        step="any"
+        [(ngModel)]="ladoB"
+      ></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input
+        type="number"
+        label="Lado C (cm)"
+        label-placement="stacked"
+        placeholder="Ej. 6"
+        min="0"
+        step="any"
+        [(ngModel)]="ladoC"
+      ></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" class="ion-margin-top" (click)="calcular()">
+      Calcular perímetro
+    </ion-button>
+
+    <ion-text color="danger" *ngIf="mensajeError">
+      <p class="ion-margin-top">{{ mensajeError }}</p>
+    </ion-text>
+
+    <p class="ion-margin-top" *ngIf="mostrarResultado && perimetro !== null">
+      Perímetro: <strong>{{ perimetro | number:'1.2-2' }} cm</strong>
+    </p>
+  </ion-card-content>
+</ion-card>
